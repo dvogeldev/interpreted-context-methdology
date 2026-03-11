@@ -1,0 +1,32 @@
+# Wrangler Template
+
+Base wrangler.toml configuration for {{PROJECT_NAME}}.
+
+```toml
+name = "{{PROJECT_NAME}}"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database
+[[d1_databases]]
+binding = "DATABASE"
+database_name = "{{D1_DATABASE_NAME}}"
+database_id = "your-database-id-here"
+
+# R2 Storage (if using media uploads)
+{{?R2_STORAGE}}
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "{{R2_BUCKET_NAME}}"
+{{/R2_STORAGE}}
+
+# Environment Variables
+[vars]
+PAYLOAD_SECRET = "your-secret-here"
+
+# Secrets (set via wrangler secret put)
+# CLOUDFLARE_ACCOUNT_ID
+# R2_ACCESS_KEY_ID
+# R2_SECRET_ACCESS_KEY
+```
